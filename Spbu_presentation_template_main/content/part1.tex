@@ -1,0 +1,127 @@
+\section{Актуальность и идея работы} %the content in the section will be displayed in the table of contents
+\begin{frame}{Актуальность работы}
+\vspace{-0.2cm}
+
+\begin{columns}[T,onlytextwidth]
+
+    \begin{column}{0.31\textwidth}
+        \begin{block}{Задача}
+            \begin{minipage}[t][3cm][t]{\textwidth}
+                \small
+                \RaggedRight
+                Оценка риска внутрибольничной смерти может использоваться
+                для риск-стратификации, приоритизации клинического внимания
+                и поддержки принятия решений.
+            \end{minipage}
+        \end{block}
+    \end{column}
+
+    \begin{column}{0.31\textwidth}
+        \begin{block}{Методы}
+            \begin{minipage}[t][3cm][t]{\textwidth}
+                \small
+                \RaggedRight
+                Клинические временные ряды можно анализировать как агрегированные
+                признаки или как последовательности наблюдений.
+            \end{minipage}
+        \end{block}
+    \end{column}
+
+    \begin{column}{0.31\textwidth}
+        \begin{block}{Проблемы}
+            \begin{minipage}[t][3cm][t]{\textwidth}
+                \small
+                \RaggedRight
+                Важны калибровка вероятностей, воспроизводимость экспериментов
+                и интерпретируемость медицинских предсказаний.
+            \end{minipage}
+        \end{block}
+    \end{column}
+
+\end{columns}
+
+\vspace{0.45cm}
+
+
+
+\begin{beamercolorbox}[rounded=true,wd=\textwidth,sep=0.25cm]{block title}
+\small
+\textbf{Идея работы:} сравнить разные подходы к оценке риска и отдельно
+проанализировать качество классификации, калибровку вероятностей
+и интерпретируемость моделей.
+\end{beamercolorbox}
+
+\end{frame}
+
+
+
+\section{Постановка задачи}
+\begin{frame}[t]{Постановка задачи}
+\vspace{-0.15cm}
+
+\begin{block}{Задача}
+    \small
+    \RaggedRight
+            Требуется оценить вероятность внутрибольничной смерти пациента
+            по данным первых 48 часов пребывания в отделении интенсивной терапии.
+
+            \vspace{0.2cm}
+
+            Задача рассматривается как бинарная классификация
+            с вероятностным выходом.
+            
+\end{block}
+
+\vspace{0.25cm}
+
+\begin{columns}[T,onlytextwidth]
+
+    \begin{column}{0.48\textwidth}
+        \begin{block}{Входные данные}
+            \begin{minipage}[t][3cm][t]{\textwidth}
+                \small
+                \RaggedRight
+
+                Для каждого пациента доступны:
+
+                \vspace{0.12cm}
+
+                \textbf{статические признаки:}\\
+                возраст, пол, тип реанимации, рост, вес;
+
+                \vspace{0.15cm}
+
+                \textbf{временные ряды:}\\
+                клинические показатели, измеренные в течение первых 48 часов.
+            \end{minipage}
+        \end{block}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+        \begin{block}{Особенности данных}
+            \begin{minipage}[t][3cm][t]{\textwidth}
+                \small
+                \RaggedRight
+                \begin{itemize}
+                    \setlength\itemsep{0.15em}
+                    \item необходимость приведения временных рядов к единому представлению.
+                    \item нерегулярные измерения;
+                    \item сочетание статических признаков и временных рядов;
+                    \item дисбаланс классов.
+                \end{itemize}
+            \end{minipage}
+        \end{block}
+    \end{column}
+
+\end{columns}
+
+\end{frame}
+
+\begin{frame}{Novelty}
+\textbf{Novelty} of this work is to develop:
+\begin{enumerate}
+  \item One piece of task
+  \item Another step of problem
+  \item etc.
+\end{enumerate}
+\end{frame} 
