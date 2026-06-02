@@ -1,0 +1,6 @@
+{
+  "penalty": "l1",
+  "C": 0.1,
+  "class_weight": null,
+  "solver": "liblinear"
+}

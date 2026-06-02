@@ -1,0 +1,1327 @@
+{
+  "cohort_policy": {
+    "unit_of_observation": "hadm_id",
+    "icu_source": "first stay_id within hadm_id",
+    "adult_age_threshold": 16,
+    "approved_first_careunit": {
+      "Coronary Care Unit (CCU)": "CCU",
+      "Cardiac Vascular Intensive Care Unit (CVICU)": "CVICU/CSRU-like",
+      "Medical Intensive Care Unit (MICU)": "MICU",
+      "Surgical Intensive Care Unit (SICU)": "SICU/TSICU",
+      "Trauma SICU (TSICU)": "SICU/TSICU"
+    },
+    "require_first_icu_los_ge_48h": true,
+    "observation_window_hours": 48
+  },
+  "variables": [
+    {
+      "variable": "Age",
+      "physionet_definition": "Age at hospital admission, years",
+      "synonyms": [
+        "age"
+      ],
+      "notes": "",
+      "items": []
+    },
+    {
+      "variable": "Gender",
+      "physionet_definition": "Patient sex",
+      "synonyms": [
+        "gender",
+        "sex"
+      ],
+      "notes": "",
+      "items": []
+    },
+    {
+      "variable": "Height",
+      "physionet_definition": "Patient height",
+      "synonyms": [
+        "height"
+      ],
+      "notes": "",
+      "items": [
+        {
+          "itemid": 226730,
+          "source_table": "chartevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Height in cm.",
+          "target_unit": "cm",
+          "conversion": "none",
+          "value_type": "numeric"
+        },
+        {
+          "itemid": 226707,
+          "source_table": "chartevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Height in inches; convert to cm.",
+          "target_unit": "cm",
+          "conversion": "inch_to_cm",
+          "value_type": "numeric"
+        }
+      ]
+    },
+    {
+      "variable": "ICUType",
+      "physionet_definition": "ICU unit category",
+      "synonyms": [
+        "careunit",
+        "icu type"
+      ],
+      "notes": "",
+      "items": []
+    },
+    {
+      "variable": "Weight",
+      "physionet_definition": "Admission and time-varying weight",
+      "synonyms": [
+        "weight"
+      ],
+      "notes": "",
+      "items": [
+        {
+          "itemid": 226512,
+          "source_table": "chartevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Admission weight in kg.",
+          "target_unit": "kg",
+          "conversion": "none",
+          "value_type": "numeric"
+        },
+        {
+          "itemid": 226531,
+          "source_table": "chartevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Admission weight in lb; convert to kg.",
+          "target_unit": "kg",
+          "conversion": "lb_to_kg",
+          "value_type": "numeric"
+        },
+        {
+          "itemid": 224639,
+          "source_table": "chartevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Daily weight in kg.",
+          "target_unit": "kg",
+          "conversion": "none",
+          "value_type": "numeric"
+        }
+      ]
+    },
+    {
+      "variable": "HR",
+      "physionet_definition": "Heart rate",
+      "synonyms": [
+        "heart rate",
+        "hr"
+      ],
+      "notes": "",
+      "items": [
+        {
+          "itemid": 220045,
+          "source_table": "chartevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Direct Heart Rate charting.",
+          "target_unit": "bpm",
+          "conversion": "none",
+          "value_type": "numeric"
+        }
+      ]
+    },
+    {
+      "variable": "SysABP",
+      "physionet_definition": "Invasive arterial systolic blood pressure",
+      "synonyms": [
+        "arterial blood pressure systolic"
+      ],
+      "notes": "",
+      "items": [
+        {
+          "itemid": 220050,
+          "source_table": "chartevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Invasive arterial systolic BP.",
+          "target_unit": "mmHg",
+          "conversion": "none",
+          "value_type": "numeric"
+        }
+      ]
+    },
+    {
+      "variable": "DiasABP",
+      "physionet_definition": "Invasive arterial diastolic blood pressure",
+      "synonyms": [
+        "arterial blood pressure diastolic"
+      ],
+      "notes": "",
+      "items": [
+        {
+          "itemid": 220051,
+          "source_table": "chartevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Invasive arterial diastolic BP.",
+          "target_unit": "mmHg",
+          "conversion": "none",
+          "value_type": "numeric"
+        }
+      ]
+    },
+    {
+      "variable": "MAP",
+      "physionet_definition": "Invasive arterial mean blood pressure",
+      "synonyms": [
+        "arterial blood pressure mean"
+      ],
+      "notes": "",
+      "items": [
+        {
+          "itemid": 220052,
+          "source_table": "chartevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Invasive arterial mean BP.",
+          "target_unit": "mmHg",
+          "conversion": "none",
+          "value_type": "numeric"
+        }
+      ]
+    },
+    {
+      "variable": "NISysABP",
+      "physionet_definition": "Non-invasive systolic blood pressure",
+      "synonyms": [
+        "non invasive blood pressure systolic",
+        "non-invasive blood pressure systolic"
+      ],
+      "notes": "",
+      "items": [
+        {
+          "itemid": 220179,
+          "source_table": "chartevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Non-invasive systolic BP.",
+          "target_unit": "mmHg",
+          "conversion": "none",
+          "value_type": "numeric"
+        }
+      ]
+    },
+    {
+      "variable": "NIDiasABP",
+      "physionet_definition": "Non-invasive diastolic blood pressure",
+      "synonyms": [
+        "non invasive blood pressure diastolic",
+        "non-invasive blood pressure diastolic"
+      ],
+      "notes": "",
+      "items": [
+        {
+          "itemid": 220180,
+          "source_table": "chartevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Non-invasive diastolic BP.",
+          "target_unit": "mmHg",
+          "conversion": "none",
+          "value_type": "numeric"
+        }
+      ]
+    },
+    {
+      "variable": "NIMAP",
+      "physionet_definition": "Non-invasive mean blood pressure",
+      "synonyms": [
+        "non invasive blood pressure mean",
+        "non-invasive blood pressure mean"
+      ],
+      "notes": "",
+      "items": [
+        {
+          "itemid": 220181,
+          "source_table": "chartevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Non-invasive mean BP.",
+          "target_unit": "mmHg",
+          "conversion": "none",
+          "value_type": "numeric"
+        }
+      ]
+    },
+    {
+      "variable": "Temp",
+      "physionet_definition": "Temperature in Celsius",
+      "synonyms": [
+        "temperature"
+      ],
+      "notes": "",
+      "items": [
+        {
+          "itemid": 223762,
+          "source_table": "chartevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Temperature already in Celsius.",
+          "target_unit": "degC",
+          "conversion": "none",
+          "value_type": "numeric"
+        },
+        {
+          "itemid": 223761,
+          "source_table": "chartevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Temperature in Fahrenheit; convert to Celsius.",
+          "target_unit": "degC",
+          "conversion": "fahrenheit_to_celsius",
+          "value_type": "numeric"
+        }
+      ]
+    },
+    {
+      "variable": "RespRate",
+      "physionet_definition": "Respiratory rate",
+      "synonyms": [
+        "respiratory rate"
+      ],
+      "notes": "",
+      "items": [
+        {
+          "itemid": 220210,
+          "source_table": "chartevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Direct respiratory rate.",
+          "target_unit": "insp/min",
+          "conversion": "none",
+          "value_type": "numeric"
+        }
+      ]
+    },
+    {
+      "variable": "SpO2",
+      "physionet_definition": "Pulse oximetry oxygen saturation",
+      "synonyms": [
+        "o2 saturation pulseoxymetry",
+        "spo2"
+      ],
+      "notes": "",
+      "items": [
+        {
+          "itemid": 220277,
+          "source_table": "chartevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Pulse oximetry oxygen saturation.",
+          "target_unit": "%",
+          "conversion": "none",
+          "value_type": "numeric"
+        }
+      ]
+    },
+    {
+      "variable": "FiO2",
+      "physionet_definition": "Inspired oxygen fraction on 0.21-1.0 scale",
+      "synonyms": [
+        "fio2",
+        "inspired o2 fraction",
+        "o2 fraction"
+      ],
+      "notes": "APACHE FiO2 items are deliberately excluded.",
+      "items": [
+        {
+          "itemid": 223835,
+          "source_table": "chartevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Raw inspired O2 fraction; convert percent-like values if needed.",
+          "target_unit": "fraction",
+          "conversion": "fio2_to_fraction",
+          "value_type": "numeric"
+        }
+      ]
+    },
+    {
+      "variable": "GCS",
+      "physionet_definition": "Glasgow Coma Scale total score, reconstructed as Eye + Verbal + Motor",
+      "synonyms": [
+        "gcs",
+        "glasgow"
+      ],
+      "notes": "APACHE GCS scores are excluded because they are derived severity-score inputs.",
+      "items": [
+        {
+          "itemid": 220739,
+          "source_table": "chartevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "GCS Eye component.",
+          "target_unit": "score",
+          "conversion": "none",
+          "value_type": "numeric"
+        },
+        {
+          "itemid": 223900,
+          "source_table": "chartevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "GCS Verbal component.",
+          "target_unit": "score",
+          "conversion": "none",
+          "value_type": "numeric"
+        },
+        {
+          "itemid": 223901,
+          "source_table": "chartevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "GCS Motor component.",
+          "target_unit": "score",
+          "conversion": "none",
+          "value_type": "numeric"
+        }
+      ]
+    },
+    {
+      "variable": "MechVent",
+      "physionet_definition": "Mechanical ventilation binary evidence",
+      "synonyms": [
+        "ventilator",
+        "ventilation",
+        "mechanical ventilation"
+      ],
+      "notes": "",
+      "items": [
+        {
+          "itemid": 225792,
+          "source_table": "procedureevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Invasive ventilation procedure event.",
+          "target_unit": "binary",
+          "conversion": "event_to_binary",
+          "value_type": "event"
+        },
+        {
+          "itemid": 223848,
+          "source_table": "chartevents",
+          "mapping_level": "broad",
+          "decision": "include",
+          "reason": "Ventilator type text evidence; sensitive broad mapping.",
+          "target_unit": "binary",
+          "conversion": "event_to_binary",
+          "value_type": "event"
+        },
+        {
+          "itemid": 223849,
+          "source_table": "chartevents",
+          "mapping_level": "broad",
+          "decision": "include",
+          "reason": "Ventilator mode text evidence; sensitive broad mapping.",
+          "target_unit": "binary",
+          "conversion": "event_to_binary",
+          "value_type": "event"
+        },
+        {
+          "itemid": 229314,
+          "source_table": "chartevents",
+          "mapping_level": "broad",
+          "decision": "include",
+          "reason": "Hamilton ventilator mode text evidence; sensitive broad mapping.",
+          "target_unit": "binary",
+          "conversion": "event_to_binary",
+          "value_type": "event"
+        }
+      ]
+    },
+    {
+      "variable": "Urine",
+      "physionet_definition": "Urine output, mL",
+      "synonyms": [
+        "urine",
+        "foley",
+        "void",
+        "condom cath",
+        "straight cath",
+        "suprapubic",
+        "nephrostomy",
+        "ileoconduit",
+        "ureteral stent"
+      ],
+      "notes": "Urine/GU irrigant sources should be checked in sensitivity analysis.",
+      "items": [
+        {
+          "itemid": 226559,
+          "source_table": "outputevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Foley urine output.",
+          "target_unit": "mL",
+          "conversion": "none",
+          "value_type": "numeric"
+        },
+        {
+          "itemid": 226560,
+          "source_table": "outputevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Void urine output.",
+          "target_unit": "mL",
+          "conversion": "none",
+          "value_type": "numeric"
+        },
+        {
+          "itemid": 226561,
+          "source_table": "outputevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Condom catheter urine output.",
+          "target_unit": "mL",
+          "conversion": "none",
+          "value_type": "numeric"
+        },
+        {
+          "itemid": 226563,
+          "source_table": "outputevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Suprapubic catheter urine output.",
+          "target_unit": "mL",
+          "conversion": "none",
+          "value_type": "numeric"
+        },
+        {
+          "itemid": 226564,
+          "source_table": "outputevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Right nephrostomy urine output.",
+          "target_unit": "mL",
+          "conversion": "none",
+          "value_type": "numeric"
+        },
+        {
+          "itemid": 226565,
+          "source_table": "outputevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Left nephrostomy urine output.",
+          "target_unit": "mL",
+          "conversion": "none",
+          "value_type": "numeric"
+        },
+        {
+          "itemid": 226566,
+          "source_table": "outputevents",
+          "mapping_level": "broad",
+          "decision": "include",
+          "reason": "Urine and GU irrigant output; sensitive broad source.",
+          "target_unit": "mL",
+          "conversion": "none",
+          "value_type": "numeric"
+        },
+        {
+          "itemid": 226567,
+          "source_table": "outputevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Straight catheter urine output.",
+          "target_unit": "mL",
+          "conversion": "none",
+          "value_type": "numeric"
+        },
+        {
+          "itemid": 226584,
+          "source_table": "outputevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Ileoconduit urine output.",
+          "target_unit": "mL",
+          "conversion": "none",
+          "value_type": "numeric"
+        },
+        {
+          "itemid": 226627,
+          "source_table": "outputevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "OR urine output.",
+          "target_unit": "mL",
+          "conversion": "none",
+          "value_type": "numeric"
+        },
+        {
+          "itemid": 226631,
+          "source_table": "outputevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "PACU urine output.",
+          "target_unit": "mL",
+          "conversion": "none",
+          "value_type": "numeric"
+        },
+        {
+          "itemid": 226557,
+          "source_table": "outputevents",
+          "mapping_level": "broad",
+          "decision": "include",
+          "reason": "Right ureteral stent output; sensitive broad source.",
+          "target_unit": "mL",
+          "conversion": "none",
+          "value_type": "numeric"
+        },
+        {
+          "itemid": 226558,
+          "source_table": "outputevents",
+          "mapping_level": "broad",
+          "decision": "include",
+          "reason": "Left ureteral stent output; sensitive broad source.",
+          "target_unit": "mL",
+          "conversion": "none",
+          "value_type": "numeric"
+        },
+        {
+          "itemid": 226713,
+          "source_table": "outputevents",
+          "mapping_level": "broad",
+          "decision": "include",
+          "reason": "Incontinent/voids estimate; sensitive broad source.",
+          "target_unit": "mL",
+          "conversion": "none",
+          "value_type": "numeric"
+        },
+        {
+          "itemid": 227489,
+          "source_table": "outputevents",
+          "mapping_level": "broad",
+          "decision": "include",
+          "reason": "GU irrigant/urine volume; sensitive broad source.",
+          "target_unit": "mL",
+          "conversion": "none",
+          "value_type": "numeric"
+        }
+      ]
+    },
+    {
+      "variable": "Albumin",
+      "physionet_definition": "Blood albumin",
+      "synonyms": [
+        "albumin"
+      ],
+      "notes": "",
+      "items": [
+        {
+          "itemid": 50862,
+          "source_table": "labevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Closest lab analogue.",
+          "target_unit": "g/dL",
+          "conversion": "none",
+          "value_type": "numeric"
+        },
+        {
+          "itemid": 53085,
+          "source_table": "labevents",
+          "mapping_level": "broad",
+          "decision": "include",
+          "reason": "Additional equivalent or near-equivalent lab itemid.",
+          "target_unit": "g/dL",
+          "conversion": "none",
+          "value_type": "numeric"
+        }
+      ]
+    },
+    {
+      "variable": "ALP",
+      "physionet_definition": "Alkaline phosphatase",
+      "synonyms": [
+        "alkaline phosphatase"
+      ],
+      "notes": "",
+      "items": [
+        {
+          "itemid": 50863,
+          "source_table": "labevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Closest lab analogue.",
+          "target_unit": "IU/L",
+          "conversion": "none",
+          "value_type": "numeric"
+        },
+        {
+          "itemid": 53086,
+          "source_table": "labevents",
+          "mapping_level": "broad",
+          "decision": "include",
+          "reason": "Additional equivalent or near-equivalent lab itemid.",
+          "target_unit": "IU/L",
+          "conversion": "none",
+          "value_type": "numeric"
+        }
+      ]
+    },
+    {
+      "variable": "ALT",
+      "physionet_definition": "Alanine aminotransferase",
+      "synonyms": [
+        "alanine aminotransferase"
+      ],
+      "notes": "",
+      "items": [
+        {
+          "itemid": 50861,
+          "source_table": "labevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Closest lab analogue.",
+          "target_unit": "IU/L",
+          "conversion": "none",
+          "value_type": "numeric"
+        },
+        {
+          "itemid": 53084,
+          "source_table": "labevents",
+          "mapping_level": "broad",
+          "decision": "include",
+          "reason": "Additional equivalent or near-equivalent lab itemid.",
+          "target_unit": "IU/L",
+          "conversion": "none",
+          "value_type": "numeric"
+        }
+      ]
+    },
+    {
+      "variable": "AST",
+      "physionet_definition": "Aspartate aminotransferase",
+      "synonyms": [
+        "aspartate aminotransferase",
+        "asparate aminotransferase"
+      ],
+      "notes": "",
+      "items": [
+        {
+          "itemid": 50878,
+          "source_table": "labevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Closest lab analogue.",
+          "target_unit": "IU/L",
+          "conversion": "none",
+          "value_type": "numeric"
+        },
+        {
+          "itemid": 53088,
+          "source_table": "labevents",
+          "mapping_level": "broad",
+          "decision": "include",
+          "reason": "Additional equivalent or near-equivalent lab itemid.",
+          "target_unit": "IU/L",
+          "conversion": "none",
+          "value_type": "numeric"
+        }
+      ]
+    },
+    {
+      "variable": "Bilirubin",
+      "physionet_definition": "Total bilirubin",
+      "synonyms": [
+        "bilirubin"
+      ],
+      "notes": "",
+      "items": [
+        {
+          "itemid": 50885,
+          "source_table": "labevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Closest lab analogue.",
+          "target_unit": "mg/dL",
+          "conversion": "none",
+          "value_type": "numeric"
+        },
+        {
+          "itemid": 53089,
+          "source_table": "labevents",
+          "mapping_level": "broad",
+          "decision": "include",
+          "reason": "Additional equivalent or near-equivalent lab itemid.",
+          "target_unit": "mg/dL",
+          "conversion": "none",
+          "value_type": "numeric"
+        }
+      ]
+    },
+    {
+      "variable": "BUN",
+      "physionet_definition": "Blood urea nitrogen",
+      "synonyms": [
+        "urea nitrogen",
+        "bun"
+      ],
+      "notes": "",
+      "items": [
+        {
+          "itemid": 51006,
+          "source_table": "labevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Closest lab analogue.",
+          "target_unit": "mg/dL",
+          "conversion": "none",
+          "value_type": "numeric"
+        },
+        {
+          "itemid": 52647,
+          "source_table": "labevents",
+          "mapping_level": "broad",
+          "decision": "include",
+          "reason": "Additional equivalent or near-equivalent lab itemid.",
+          "target_unit": "mg/dL",
+          "conversion": "none",
+          "value_type": "numeric"
+        }
+      ]
+    },
+    {
+      "variable": "Cholesterol",
+      "physionet_definition": "Total cholesterol",
+      "synonyms": [
+        "cholesterol"
+      ],
+      "notes": "Sparse in ICU cohorts.",
+      "items": [
+        {
+          "itemid": 50907,
+          "source_table": "labevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Closest lab analogue.",
+          "target_unit": "mg/dL",
+          "conversion": "none",
+          "value_type": "numeric"
+        }
+      ]
+    },
+    {
+      "variable": "Creatinine",
+      "physionet_definition": "Blood creatinine",
+      "synonyms": [
+        "creatinine"
+      ],
+      "notes": "",
+      "items": [
+        {
+          "itemid": 50912,
+          "source_table": "labevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Closest lab analogue.",
+          "target_unit": "mg/dL",
+          "conversion": "none",
+          "value_type": "numeric"
+        },
+        {
+          "itemid": 52546,
+          "source_table": "labevents",
+          "mapping_level": "broad",
+          "decision": "include",
+          "reason": "Additional equivalent or near-equivalent lab itemid.",
+          "target_unit": "mg/dL",
+          "conversion": "none",
+          "value_type": "numeric"
+        }
+      ]
+    },
+    {
+      "variable": "Glucose",
+      "physionet_definition": "Blood glucose",
+      "synonyms": [
+        "glucose"
+      ],
+      "notes": "",
+      "items": [
+        {
+          "itemid": 50931,
+          "source_table": "labevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Closest lab analogue.",
+          "target_unit": "mg/dL",
+          "conversion": "none",
+          "value_type": "numeric"
+        },
+        {
+          "itemid": 52569,
+          "source_table": "labevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Closest lab analogue.",
+          "target_unit": "mg/dL",
+          "conversion": "none",
+          "value_type": "numeric"
+        },
+        {
+          "itemid": 50809,
+          "source_table": "labevents",
+          "mapping_level": "broad",
+          "decision": "include",
+          "reason": "Blood gas glucose is clinically close but source differs from serum chemistry.",
+          "target_unit": "mg/dL",
+          "conversion": "none",
+          "value_type": "numeric"
+        },
+        {
+          "itemid": 52027,
+          "source_table": "labevents",
+          "mapping_level": "broad",
+          "decision": "include",
+          "reason": "Blood gas glucose is clinically close but source differs from serum chemistry.",
+          "target_unit": "mg/dL",
+          "conversion": "none",
+          "value_type": "numeric"
+        }
+      ]
+    },
+    {
+      "variable": "HCO3",
+      "physionet_definition": "Bicarbonate",
+      "synonyms": [
+        "bicarbonate"
+      ],
+      "notes": "",
+      "items": [
+        {
+          "itemid": 50882,
+          "source_table": "labevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Closest lab analogue.",
+          "target_unit": "mEq/L",
+          "conversion": "none",
+          "value_type": "numeric"
+        },
+        {
+          "itemid": 50803,
+          "source_table": "labevents",
+          "mapping_level": "broad",
+          "decision": "include",
+          "reason": "Calculated bicarbonate from blood gas is kept as broad/sensitive.",
+          "target_unit": "mEq/L",
+          "conversion": "none",
+          "value_type": "numeric"
+        }
+      ]
+    },
+    {
+      "variable": "HCT",
+      "physionet_definition": "Hematocrit",
+      "synonyms": [
+        "hematocrit"
+      ],
+      "notes": "",
+      "items": [
+        {
+          "itemid": 51221,
+          "source_table": "labevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Closest lab analogue.",
+          "target_unit": "%",
+          "conversion": "none",
+          "value_type": "numeric"
+        },
+        {
+          "itemid": 50810,
+          "source_table": "labevents",
+          "mapping_level": "broad",
+          "decision": "include",
+          "reason": "Blood gas calculated hematocrit is broad/sensitive.",
+          "target_unit": "%",
+          "conversion": "none",
+          "value_type": "numeric"
+        },
+        {
+          "itemid": 52028,
+          "source_table": "labevents",
+          "mapping_level": "broad",
+          "decision": "include",
+          "reason": "Blood gas calculated hematocrit is broad/sensitive.",
+          "target_unit": "%",
+          "conversion": "none",
+          "value_type": "numeric"
+        }
+      ]
+    },
+    {
+      "variable": "K",
+      "physionet_definition": "Potassium",
+      "synonyms": [
+        "potassium"
+      ],
+      "notes": "",
+      "items": [
+        {
+          "itemid": 50971,
+          "source_table": "labevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Closest lab analogue.",
+          "target_unit": "mEq/L",
+          "conversion": "none",
+          "value_type": "numeric"
+        },
+        {
+          "itemid": 52610,
+          "source_table": "labevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Closest lab analogue.",
+          "target_unit": "mEq/L",
+          "conversion": "none",
+          "value_type": "numeric"
+        },
+        {
+          "itemid": 50822,
+          "source_table": "labevents",
+          "mapping_level": "broad",
+          "decision": "include",
+          "reason": "Whole-blood blood gas potassium is broad/sensitive.",
+          "target_unit": "mEq/L",
+          "conversion": "none",
+          "value_type": "numeric"
+        },
+        {
+          "itemid": 52452,
+          "source_table": "labevents",
+          "mapping_level": "broad",
+          "decision": "include",
+          "reason": "Whole-blood blood gas potassium is broad/sensitive.",
+          "target_unit": "mEq/L",
+          "conversion": "none",
+          "value_type": "numeric"
+        }
+      ]
+    },
+    {
+      "variable": "Lactate",
+      "physionet_definition": "Blood lactate",
+      "synonyms": [
+        "lactate"
+      ],
+      "notes": "",
+      "items": [
+        {
+          "itemid": 50813,
+          "source_table": "labevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Closest lab analogue.",
+          "target_unit": "mmol/L",
+          "conversion": "none",
+          "value_type": "numeric"
+        },
+        {
+          "itemid": 52442,
+          "source_table": "labevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Closest lab analogue.",
+          "target_unit": "mmol/L",
+          "conversion": "none",
+          "value_type": "numeric"
+        },
+        {
+          "itemid": 53154,
+          "source_table": "labevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Closest lab analogue.",
+          "target_unit": "mmol/L",
+          "conversion": "none",
+          "value_type": "numeric"
+        }
+      ]
+    },
+    {
+      "variable": "Mg",
+      "physionet_definition": "Magnesium",
+      "synonyms": [
+        "magnesium"
+      ],
+      "notes": "",
+      "items": [
+        {
+          "itemid": 50960,
+          "source_table": "labevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Closest lab analogue.",
+          "target_unit": "mmol/L",
+          "conversion": "mgdl_magnesium_to_mmol_l",
+          "value_type": "numeric"
+        }
+      ]
+    },
+    {
+      "variable": "Na",
+      "physionet_definition": "Sodium",
+      "synonyms": [
+        "sodium"
+      ],
+      "notes": "",
+      "items": [
+        {
+          "itemid": 50983,
+          "source_table": "labevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Closest lab analogue.",
+          "target_unit": "mEq/L",
+          "conversion": "none",
+          "value_type": "numeric"
+        },
+        {
+          "itemid": 52623,
+          "source_table": "labevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Closest lab analogue.",
+          "target_unit": "mEq/L",
+          "conversion": "none",
+          "value_type": "numeric"
+        },
+        {
+          "itemid": 50824,
+          "source_table": "labevents",
+          "mapping_level": "broad",
+          "decision": "include",
+          "reason": "Whole-blood blood gas sodium is broad/sensitive.",
+          "target_unit": "mEq/L",
+          "conversion": "none",
+          "value_type": "numeric"
+        },
+        {
+          "itemid": 52455,
+          "source_table": "labevents",
+          "mapping_level": "broad",
+          "decision": "include",
+          "reason": "Whole-blood blood gas sodium is broad/sensitive.",
+          "target_unit": "mEq/L",
+          "conversion": "none",
+          "value_type": "numeric"
+        }
+      ]
+    },
+    {
+      "variable": "PaCO2",
+      "physionet_definition": "Arterial pCO2",
+      "synonyms": [
+        "pco2"
+      ],
+      "notes": "",
+      "items": [
+        {
+          "itemid": 50818,
+          "source_table": "labevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Closest lab analogue.",
+          "target_unit": "mmHg",
+          "conversion": "none",
+          "value_type": "numeric"
+        }
+      ]
+    },
+    {
+      "variable": "PaO2",
+      "physionet_definition": "Arterial pO2",
+      "synonyms": [
+        "po2"
+      ],
+      "notes": "",
+      "items": [
+        {
+          "itemid": 50821,
+          "source_table": "labevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Closest lab analogue.",
+          "target_unit": "mmHg",
+          "conversion": "none",
+          "value_type": "numeric"
+        }
+      ]
+    },
+    {
+      "variable": "pH",
+      "physionet_definition": "Blood pH",
+      "synonyms": [
+        "pH"
+      ],
+      "notes": "",
+      "items": [
+        {
+          "itemid": 50820,
+          "source_table": "labevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Closest lab analogue.",
+          "target_unit": "pH",
+          "conversion": "none",
+          "value_type": "numeric"
+        }
+      ]
+    },
+    {
+      "variable": "Platelets",
+      "physionet_definition": "Platelet count",
+      "synonyms": [
+        "platelet"
+      ],
+      "notes": "",
+      "items": [
+        {
+          "itemid": 51265,
+          "source_table": "labevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Closest lab analogue.",
+          "target_unit": "K/uL",
+          "conversion": "none",
+          "value_type": "numeric"
+        }
+      ]
+    },
+    {
+      "variable": "SaO2",
+      "physionet_definition": "Arterial oxygen saturation",
+      "synonyms": [
+        "oxygen saturation"
+      ],
+      "notes": "",
+      "items": [
+        {
+          "itemid": 50817,
+          "source_table": "labevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Closest lab analogue.",
+          "target_unit": "%",
+          "conversion": "none",
+          "value_type": "numeric"
+        }
+      ]
+    },
+    {
+      "variable": "TroponinI",
+      "physionet_definition": "Troponin I",
+      "synonyms": [
+        "troponin i"
+      ],
+      "notes": "",
+      "items": [
+        {
+          "itemid": 51002,
+          "source_table": "labevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Closest lab analogue.",
+          "target_unit": "ng/mL",
+          "conversion": "none",
+          "value_type": "numeric"
+        },
+        {
+          "itemid": 52642,
+          "source_table": "labevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Closest lab analogue.",
+          "target_unit": "ng/mL",
+          "conversion": "none",
+          "value_type": "numeric"
+        }
+      ]
+    },
+    {
+      "variable": "TroponinT",
+      "physionet_definition": "Troponin T",
+      "synonyms": [
+        "troponin t"
+      ],
+      "notes": "",
+      "items": [
+        {
+          "itemid": 51003,
+          "source_table": "labevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Troponin T laboratory measurement.",
+          "target_unit": "ng/mL",
+          "conversion": "none",
+          "value_type": "numeric"
+        },
+        {
+          "itemid": 227429,
+          "source_table": "chartevents",
+          "mapping_level": "broad",
+          "decision": "include",
+          "reason": "Troponin-T charted lab evidence; broad source.",
+          "target_unit": "ng/mL",
+          "conversion": "none",
+          "value_type": "numeric"
+        }
+      ]
+    },
+    {
+      "variable": "WBC",
+      "physionet_definition": "White blood cell count",
+      "synonyms": [
+        "white blood cells"
+      ],
+      "notes": "",
+      "items": [
+        {
+          "itemid": 51301,
+          "source_table": "labevents",
+          "mapping_level": "strict",
+          "decision": "include",
+          "reason": "Closest lab analogue.",
+          "target_unit": "K/uL",
+          "conversion": "none",
+          "value_type": "numeric"
+        },
+        {
+          "itemid": 51755,
+          "source_table": "labevents",
+          "mapping_level": "broad",
+          "decision": "include",
+          "reason": "Additional equivalent or near-equivalent lab itemid.",
+          "target_unit": "K/uL",
+          "conversion": "none",
+          "value_type": "numeric"
+        },
+        {
+          "itemid": 51756,
+          "source_table": "labevents",
+          "mapping_level": "broad",
+          "decision": "include",
+          "reason": "Additional equivalent or near-equivalent lab itemid.",
+          "target_unit": "K/uL",
+          "conversion": "none",
+          "value_type": "numeric"
+        }
+      ]
+    }
+  ]
+}

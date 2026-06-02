@@ -1,0 +1,51 @@
+{
+  "random_seed": 42,
+  "paths": {
+    "raw_data_root": "data/physionet2012",
+    "artifacts_dir": "artifacts/svm_common_space",
+    "processed_dir": "artifacts/processed",
+    "oof_dir": "artifacts/svm_common_space/oof",
+    "test_predictions_dir": "artifacts/svm_common_space/test_predictions",
+    "models_dir": "artifacts/svm_common_space/models",
+    "metrics_dir": "artifacts/svm_common_space/metrics",
+    "figures_dir": "artifacts/svm_common_space/figures",
+    "docs_dir": "docs/svm_common_space",
+    "logs_dir": "artifacts/svm_common_space/logs"
+  },
+  "cv": {
+    "n_splits": 5,
+    "shuffle": true,
+    "random_state": 42,
+    "catboost_eval_fraction": 0.1,
+    "svm_meta_cv_splits": 5
+  },
+  "common_features": {
+    "include_slope": false,
+    "force_rebuild": false
+  },
+  "logistic": {
+    "selection_metric": "auprc",
+    "param_grid": {
+      "penalty": ["l1", "l2"],
+      "C": [0.01, 0.1, 1.0, 10.0],
+      "class_weight": [null, "balanced"]
+    }
+  },
+  "catboost": {
+    "selection_metric": "auprc",
+    "param_grid": {
+      "depth": [4, 6],
+      "learning_rate": [0.03, 0.1],
+      "l2_leaf_reg": [3.0, 10.0]
+    },
+    "iterations": 600,
+    "early_stopping_rounds": 50,
+    "loss_function": "Logloss"
+  },
+  "svm_glm": {
+    "selection_metric": "auprc",
+    "degree": 2,
+    "coef0": 1.0,
+    "cache_size": 512
+  }
+}
