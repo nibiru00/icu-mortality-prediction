@@ -103,19 +103,7 @@ scripts/run_svm_common_tuned_strict.py
 
 # Publish only selected methodology documents, keep generated/auxiliary docs local
 docs/*
-!docs/assumptions_and_decisions.md
-!docs/leakage_audit.md
-!docs/feature_summary.md
-!docs/experiment_summary.md
-!docs/notebook_audit.md
 !docs/MIMIC_protocol_full_description.md
 !docs/mimic_physionet_like_dataset_protocol.md
-!docs/mimic_variable_mapping_audit.md
-!docs/physionet_vs_mimic_variable_coverage.md
-!docs/physionet_vs_mimic_range_audit.md
-!docs/final_multicalibration_protocol.md
-!docs/final_event2_calibration_selection.md
-!docs/interpretability_protocol.md
 !docs/sequence_models_protocol.md
-!docs/ablation_results_summary.md
 !docs/window_choice_svm_common_experiments.md
